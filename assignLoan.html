@@ -1,0 +1,98 @@
+<html>
+<head>
+    <title>LOAN CALCULATOR</title>
+
+    <script>
+        function interest() {
+            var choice = document.f1.o1.value;
+            var amount = document.f1.a;
+            var duration = document.f1.d;
+            var interestRate = 0;
+
+            if (choice == "HOME") {
+                interestRate = 9;
+                amount.min = 500000;
+                duration.max = 30;
+            }
+            else if (choice == "CAR") {
+                interestRate = 12;
+                amount.min = 100000;
+                duration.max = 7;
+            }
+            else if (choice == "PERSONAL") {
+                interestRate = 15;
+                amount.min = 10000;
+                duration.max = 5;
+            }
+
+            document.f1.g.value = interestRate;
+        }
+
+        function validateForm() {
+            var amount = document.f1.a;
+            var duration = document.f1.d;
+
+            if (amount.value > amount.min) {
+                alert("Amount should be greater than " + amount.min);
+                return false;
+            }
+            if (duration.value < duration.max) {
+                alert("Duration must be less than " + duration.max);
+                return false;
+            }
+
+            return true;
+        }
+
+        function calculate(event) {
+
+            event.preventDefault();
+
+            if (!validateForm()) {
+                return false;
+            }
+
+            var amount = parseFloat(document.f1.a.value);
+            var years = parseFloat(document.f1.d.value);
+            var interestRate = parseFloat(document.f1.g.value);
+            var totalAmount = amount + (amount * interestRate * years / 100);
+            var months = years * 12;
+            var emi = totalAmount / months;
+
+            document.getElementById("emi").value = emi;
+        }
+    </script>
+</head>
+
+<body>
+    <h2>LOAN CALCULATOR</h2><br>
+    <form name="f1" onsubmit="calculate(event)">
+
+        Applicant:
+        <input type="text" name="t1" required><br><br>
+
+        Type:
+        <select name="o1" onchange="interest()" required>
+            <option value="">Select Loan Type</option>
+            <option value="HOME">HOME</option>
+            <option value="CAR">CAR</option>
+            <option value="PERSONAL">PERSONAL</option>
+        </select><br>
+
+        Interest(%):
+        <input type="number" name="g" disabled><br><br>
+
+        Amount:
+        <input type="number" name="a" required><br><br>
+
+        Duration (Years):
+        <input type="number" name="d" required><br><br>
+
+        EMI:
+        <input type="text" id="emi" disabled><br><br>
+
+        <input type="submit" value="Calculate EMI">
+        <input type="reset" value="Reset">
+    </form>
+</body>
+</html>
