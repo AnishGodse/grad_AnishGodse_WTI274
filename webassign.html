@@ -1,0 +1,233 @@
+<html>
+<head>
+    <title>Bank Page</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 120px;
+            border: 6px solid black;
+            text-align: center;
+            background-color: yellow;
+        }
+
+        #b1 {
+            flex: 1;               
+            display: flex;
+        }
+
+        footer {
+            height: 120px;
+            border: 6px solid black;
+            text-align: center;
+            background-color: yellow;
+        }
+
+        #i1 {
+            width: 300px;
+            background-color: lightblue;
+            border: 3px solid black;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #i2 {
+            flex: 1;                
+            border: 3px solid black;
+            padding: 20px;
+        }
+    </style>
+    <script>
+        function displayHome(){
+            var content = `
+                <h2>Welcome to Our Bank</h2>
+                <p>We provide secure and fast banking services.</p>
+                <p>Your money is safe with us.</p>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayAbout(){
+            var content = `
+                <h2>About Our Bank</h2>
+                <p>Established in 1995.</p>
+                <p>Serving millions of customers worldwide.</p>
+                <p>Trusted and reliable financial partner.</p>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayServices(){
+            var content = `
+                <h2>Our Services</h2>
+                <ul>
+                    <li>Savings Account</li>
+                    <li>Current Account</li>
+                    <li>Loan Facilities</li>
+                    <li>Credit & Debit Cards</li>
+                </ul>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayNetBanking(){
+            var content = `
+                <h2>Net Banking</h2>
+                <div style="display:flex; gap:40px;">
+                    <div style="border:1px solid black; padding:15px; width:250px;">
+                        <h3>Login</h3>
+                        <form>
+                            Username:<br>
+                            <input type="text" placeholder="Enter username"><br><br>
+                            Password:<br>
+                            <input type="password" placeholder="Enter password"><br><br>
+
+                            <input type="submit" value="Login">
+                        </form>
+                    </div>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayContact(){
+            var content = `
+                <h2>Contact Us</h2>
+                <p>Email: support@bank.com</p>
+                <p>Phone: +91 9876543210</p>
+                <p>Address: Mumbai, India</p>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function interest() {
+            var choice = document.f1.o1.value;
+            var amount = document.f1.a;
+            var duration = document.f1.d;
+            var interestRate = 0;
+
+            if (choice == "HOME") {
+                interestRate = 9;
+                amount.min = 500000;
+                duration.max = 30;
+            }
+            else if (choice == "CAR") {
+                interestRate = 12;
+                amount.min = 100000;
+                duration.max = 7;
+            }
+            else if (choice == "PERSONAL") {
+                interestRate = 15;
+                amount.min = 10000;
+                duration.max = 5;
+            }
+
+            document.f1.g.value = interestRate;
+        }
+
+        function validateForm() {
+            var amount = document.f1.a;
+            var duration = document.f1.d;
+
+            if (amount.value > amount.min) {
+                alert("Amount should be greater than " + amount.min);
+                return false;
+            }
+            if (duration.value < duration.max) {
+                alert("Duration must be less than " + duration.max);
+                return false;
+            }
+
+            return true;
+        }
+
+        function calculate(event) {
+
+            event.preventDefault();
+
+            if (!validateForm()) {
+                return false;
+            }
+
+            var amount = parseFloat(document.f1.a.value);
+            var years = parseFloat(document.f1.d.value);
+            var interestRate = parseFloat(document.f1.g.value);
+            var totalAmount = amount + (amount * interestRate * years / 100);
+            var months = years * 12;
+            var emi = totalAmount / months;
+
+            document.getElementById("emi").value = emi;
+        }
+
+        function login(){
+            var content =  `<h2>LOAN CALCULATOR</h2><br>
+                            <form name="f1" onsubmit="calculate(event)">
+
+                                Applicant:
+                                <input type="text" name="t1" required><br><br>
+
+                                Type:
+                                <select name="o1" onchange="interest()" required>
+                                    <option value="">Select Loan Type</option>
+                                    <option value="HOME">HOME</option>
+                                    <option value="CAR">CAR</option>
+                                    <option value="PERSONAL">PERSONAL</option>
+                                </select><br>
+
+                                Interest(%):
+                                <input type="number" name="g" disabled><br><br>
+
+                                Amount:
+                                <input type="number" name="a" required><br><br>
+
+                                Duration (Years):
+                                <input type="number" name="d" required><br><br>
+
+                                EMI:
+                                <input type="text" id="emi" disabled><br><br>
+
+                                <input type="submit" value="Calculate EMI">
+                                <input type="reset" value="Reset">
+                            </form>`;
+            document.getElementById("i2").innerHTML = content;
+        }
+    </script>
+</head>
+<body>
+
+    <header>
+        <h1>BANK</h1>
+        <h3>Banking at your doorstep!</h3>
+    </header>
+
+    <div id="b1">
+        <div id="i1">
+            <h2 onclick="displayHome()">Home</h2>
+            <h2 onclick="login()">Loan calculator</h2>
+            <h2 onclick="displayAbout()">About Us</h2>
+            <h2 onclick="displayServices()">Services</h2>
+            <h2 onclick="displayNetBanking()">NetBanking</h2>
+            <h2 onclick="displayContact()">Contact Us</h2>
+        </div>
+
+        <div id="i2">
+            
+        </div>
+    </div>
+
+    <footer>
+        <h3>www.bank.com</h3>
+        <h4>@Copyright. All rights reserved.</h4>
+    </footer>
+
+</body>
+</html>

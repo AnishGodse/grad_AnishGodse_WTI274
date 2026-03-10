@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .service-item {
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            color: #ffc107 !important;
+            transform: translateY(-5px);
+        }
+    </style>
+    <script>
+        function displayHome(){
+            var content = `
+                <div class="card shadow-sm p-4">
+                    <h2 class="text-warning">Welcome to Our Bank</h2>
+                    <p class="text-muted">We provide secure and fast banking services.</p>
+                    <p class="text-muted">Your money is safe with us.</p>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayAbout(){
+            var content = `
+                <div class="card shadow-sm p-4">
+                    <h2 class="text-warning">About Our Bank</h2>
+                    <p>Established in 1995.</p>
+                    <p>Serving millions of customers worldwide.</p>
+                    <p>Trusted and reliable financial partner.</p>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayServices(){
+            var content = `
+                <div class="card shadow-sm p-4">
+                    <h2 class="text-warning">Our Services</h2>
+
+                    <div class="list-group list-group-flush">
+
+                        <a href="#" onclick="return false;"
+                        class="list-group-item list-group-item-action service-item text-dark fw-semibold border-0">
+                            Savings Account
+                        </a>
+
+                        <a href="#" onclick="return false;"
+                        class="list-group-item list-group-item-action service-item text-dark fw-semibold border-0">
+                            Current Account
+                        </a>
+
+                        <a href="#" onclick="return false;"
+                        class="list-group-item list-group-item-action service-item text-dark fw-semibold border-0">
+                            Loan Facilities
+                        </a>
+
+                        <a href="#" onclick="return false;"
+                        class="list-group-item list-group-item-action service-item text-dark fw-semibold border-0">
+                            Credit & Debit Cards
+                        </a>
+
+                    </div>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayNetBanking(){
+            var content = `
+                <div class="card shadow p-4" style="max-width:900px;">
+                    <h3 class=" mb-3">Net Banking Login</h3>
+                    <form>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Username">
+                        </div>
+                        <div class="mb-3">
+                            <input type="password" class="form-control" placeholder="Password">
+                        </div>
+                        <button class="btn btn-warning w-100 fw-bold">Login</button>
+                    </form>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function displayContact(){
+            var content = `
+                <div class="card shadow-sm p-4">
+                    <h2 class="text-warning">Contact Us</h2>
+                    <p>Email: support@bank.com</p>
+                    <p>Phone: +91 9876543210</p>
+                    <p>Address: Mumbai, India</p>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        function interest() {
+            var choice = document.f1.o1.value;
+            var amount = document.f1.a;
+            var duration = document.f1.d;
+            var interestRate = 0;
+
+            if (choice == "HOME") {
+                interestRate = 9;
+                amount.min = 500000;
+                duration.max = 30;
+            }
+            else if (choice == "CAR") {
+                interestRate = 12;
+                amount.min = 100000;
+                duration.max = 7;
+            }
+            else if (choice == "PERSONAL") {
+                interestRate = 15;
+                amount.min = 10000;
+                duration.max = 5;
+            }
+
+            document.f1.g.value = interestRate;
+        }
+
+        function validateForm() {
+            var amount = document.f1.a;
+            var duration = document.f1.d;
+
+            if (amount.value < amount.min) {
+                alert("Amount should be greater than " + amount.min);
+                return false;
+            }
+            if (duration.value > duration.max) {
+                alert("Duration must be less than " + duration.max);
+                return false;
+            }
+
+            return true;
+        }
+
+        function calculate(event) {
+            event.preventDefault();
+
+            if (!validateForm()) return false;
+
+            var amount = parseFloat(document.f1.a.value);
+            var years = parseFloat(document.f1.d.value);
+            var interestRate = parseFloat(document.f1.g.value);
+
+            var totalAmount = amount + (amount * interestRate * years / 100);
+            var months = years * 12;
+            var emi = totalAmount / months;
+
+            document.getElementById("emi").value = emi.toFixed(2);
+        }
+
+        function login(){
+            var content = `
+                <div class="card shadow p-4">
+                    <h2 class="text-warning mb-4">Loan Calculator</h2>
+
+                    <form name="f1" onsubmit="calculate(event)">
+
+                        <div class="mb-3">
+                            <label class="form-label">Applicant</label>
+                            <input type="text" name="t1" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Loan Type</label>
+                            <select name="o1" onchange="interest()" class="form-select" required>
+                                <option value="">Select Loan Type</option>
+                                <option value="HOME">HOME</option>
+                                <option value="CAR">CAR</option>
+                                <option value="PERSONAL">PERSONAL</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Interest (%)</label>
+                            <input type="number" name="g" class="form-control bg-light" disabled>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Amount</label>
+                            <input type="number" name="a" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Duration (Years)</label>
+                            <input type="number" name="d" class="form-control" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">EMI</label>
+                            <input type="text" id="emi" class="form-control bg-light" disabled>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning fw-bold">Calculate EMI</button>
+                        <button type="reset" class="btn btn-dark ms-2">Reset</button>
+                    </form>
+                </div>
+            `;
+            document.getElementById("i2").innerHTML = content;
+        }
+
+        window.addEventListener("DOMContentLoaded", function () {
+            var sidebar = document.getElementById("sidebar");
+
+            if (window.innerWidth < 768) {
+                sidebar.style.display = "none";
+            }
+        });
+
+        function toggleSidebar() {
+            var sidebar = document.getElementById("sidebar");
+
+            if (sidebar.style.display === "none") {
+                sidebar.style.display = "block";
+            } else {
+                sidebar.style.display = "none";
+            }
+        }
+    </script>
+</head>
+
+<body class="d-flex flex-column vh-100 bg-light">
+
+    <header class="bg-dark text-warning py-4 shadow d-flex justify-content-between align-items-center px-4">
+        <div>
+            <h1 class="fw-bold mb-0">Bank Of India</h1>
+            <p class="mb-0">Banking at your doorstep!</p>
+        </div>
+        <button class="btn btn-warning" onclick="toggleSidebar()">☰</button>
+    </header>
+
+    <div class="container-fluid flex-grow-1">
+        <div class="row h-100">
+
+            <div class="col-md-3 col-12 bg-black text-white p-4 shadow" id="sidebar">
+                <h4 class="text-warning mb-4">Menu</h4>
+
+                <div class="d-grid gap-3">
+                    <button class="btn btn-outline-warning text-start" onclick="displayHome()">Home</button>
+                    <button class="btn btn-outline-warning text-start" onclick="login()">Loan Calculator</button>
+                    <button class="btn btn-outline-warning text-start" onclick="displayAbout()">About Us</button>
+                    <button class="btn btn-outline-warning text-start" onclick="displayServices()">Services</button>
+                    <button class="btn btn-outline-warning text-start" onclick="displayNetBanking()">NetBanking</button>
+                    <button class="btn btn-outline-warning text-start" onclick="displayContact()">Contact Us</button>
+                </div>
+            </div>
+
+            <div class="col-md-9 p-5" id="i2">
+                <div class="card shadow-sm p-4">
+                    <h2 class="text-warning">Welcome to Our Bank</h2>
+                    <p class="text-muted">We provide secure and fast banking services.</p>
+                    <p class="text-muted">Your money is safe with us.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="bg-warning text-warning text-center py-3">
+        <p class="text-dark mb-0">www.bank.com</p>
+        <small class="text-dark">@Copyright. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>
