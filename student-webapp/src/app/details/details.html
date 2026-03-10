@@ -1,0 +1,19 @@
+<h2>Student Records</h2>
+<hr>
+
+<table border="1">
+    <tr>
+        <th>Reg No</th>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Standard</th>
+        <th>School</th>
+    </tr>
+    <tr *ngFor="let s of stu.students">
+        <td>{{s.regNo}}</td>
+        <td>{{s.rollNo}}</td>
+        <td>{{s.name}}</td>
+        <td>{{s.standard}}</td>
+        <td>{{s.school}}</td>
+    </tr>
+</table>
