@@ -1,0 +1,17 @@
+<h2>Create a new Student Record</h2>
+<hr>
+<form (ngSubmit)="createStudent()">
+    Enter regNo:
+    <input type="number" [(ngModel)]="student.regNo" name="regNo"><br>
+    Enter Roll Number:
+    <input type="number" [(ngModel)]="student.rollNo" name="rollNo"><br>
+    Enter Name:
+    <input type="text" [(ngModel)]="student.name" name="name"><br>
+    Enter Standard:
+    <input type="number" [(ngModel)]="student.standard" name="standard"><br>
+    Enter School:
+    <input type="text" [(ngModel)]="student.school" name="school"><br>
+    <br>
+    <input type="submit" value="CREATE">
+    <input type="reset" value="RESET">
+</form>
