@@ -1,0 +1,16 @@
+<h3>Delete Student</h3>
+
+<form #deleteForm="ngForm" (ngSubmit)="deleteStudent(deleteForm)">
+
+<input type="number"
+name="deleteId"
+ngModel
+placeholder="Enter UnivRegNo to delete"
+required>
+
+<br><br>
+
+<input type="submit" value="Delete Student">
+<input type="reset" value="Reset">
+
+</form>

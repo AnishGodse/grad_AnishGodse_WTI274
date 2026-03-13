@@ -1,0 +1,71 @@
+/* Heading */
+h3 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+/* Form styling */
+form {
+    width: 300px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/* Input field */
+input[type="number"] {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 12px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Buttons */
+input[type="submit"],
+input[type="reset"] {
+    padding: 6px 14px;
+    margin: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+input[type="submit"] {
+    background-color: #3498db;
+    color: white;
+}
+
+input[type="reset"] {
+    background-color: #e74c3c;
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: #2980b9;
+}
+
+input[type="reset"]:hover {
+    background-color: #c0392b;
+}
+
+table {
+    width: 70%;
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 8px;
+}
+
+td {
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ddd;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}

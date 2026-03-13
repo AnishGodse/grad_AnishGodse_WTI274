@@ -1,0 +1,24 @@
+<h3>Add Student</h3>
+<hr>
+<form #empForm = "ngForm" (ngSubmit)="onSubmit(empForm)">
+  <input type="number" name="eid" placeholder="Enter Eid" [(ngModel)]="eid"><br>
+  <input type="text" name="name" placeholder="Enter Name" [(ngModel)]="name"><br>
+  <input type="number" name="age" placeholder="Enter Age" [(ngModel)]="age"><br>
+  <input type="submit" name="submit" value="Submit">
+  <input type="reset" name="reset" value="Reset">
+</form>
+<hr>
+<h3>Student List</h3>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Age</th>
+  </tr>
+  <tr *ngFor="let emp of employees">
+    <td>{{emp.eid}}</td>
+    <td>{{emp.name}}</td>
+    <td>{{emp.age}}</td>
+  </tr>
+</table>

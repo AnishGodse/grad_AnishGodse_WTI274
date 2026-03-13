@@ -1,0 +1,31 @@
+<h3>Find Student By Id</h3>
+
+<form #idForm="ngForm" (ngSubmit)="getById(idForm)">
+<input type="number" name="findid" placeholder="Enter univRegNo" ngModel><br>
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+</form>
+
+<table border="1">
+<tr>
+<th>UnivRegNo</th>
+<th>RollNo</th>
+<th>Name</th>
+<th>Standard</th>
+<th>Percentage</th>
+<th>School</th>
+<th>Gender</th>
+</tr>
+
+<tr>
+<td>{{student.univRegNo}}</td>
+<td>{{student.rollNo}}</td>
+<td>{{student.name}}</td>
+<td>{{student.standard}}</td>
+<td>{{student.percentage}}</td>
+<td>{{student.school}}</td>
+<td>{{student.gender}}</td>
+</tr>
+</table>
+
+<hr>

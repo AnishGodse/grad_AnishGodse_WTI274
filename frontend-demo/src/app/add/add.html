@@ -1,0 +1,16 @@
+<h3>Add Student</h3>
+<hr>
+<form #studentForm="ngForm" (ngSubmit)="onSubmit(studentForm)">
+  <input type="number" name="addUnivRegNo" placeholder="Enter UnivRegNo" [(ngModel)]="univRegNo"><br>
+  <input type="number" name="addRollNo" placeholder="Enter RollNo" [(ngModel)]="rollNo"><br>
+  <input type="text" name="addName" placeholder="Enter Name" [(ngModel)]="name"><br>
+  <input type="number" name="addStandard" placeholder="Enter Standard" [(ngModel)]="standard"><br>
+  <input type="number" name="addPercentage" placeholder="Enter Percentage" [(ngModel)]="percentage"><br>
+  <input type="text" name="addSchool" placeholder="Enter School" [(ngModel)]="school"><br>
+  <input type="text" name="addGender" placeholder="Enter Gender" [(ngModel)]="gender"><br>
+
+  <input type="submit" value="Submit">
+  <input type="reset" value="Reset">
+</form>
+
+<hr>

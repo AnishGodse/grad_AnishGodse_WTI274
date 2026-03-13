@@ -1,0 +1,27 @@
+<h3>Display Student List</h3>
+
+<button type="button" (click)="getAllStudents()">Show</button>
+
+<table border="1">
+<tr>
+<th>UnivRegNo</th>
+<th>RollNo</th>
+<th>Name</th>
+<th>Standard</th>
+<th>Percentage</th>
+<th>School</th>
+<th>Gender</th>
+</tr>
+
+<tr *ngFor="let stu of students">
+<td>{{stu.univRegNo}}</td>
+<td>{{stu.rollNo}}</td>
+<td>{{stu.name}}</td>
+<td>{{stu.standard}}</td>
+<td>{{stu.percentage}}</td>
+<td>{{stu.school}}</td>
+<td>{{stu.gender}}</td>
+</tr>
+</table>
+
+<hr>

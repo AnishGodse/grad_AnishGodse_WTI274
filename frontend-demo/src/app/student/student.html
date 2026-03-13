@@ -1,0 +1,35 @@
+<h3>Update Student</h3>
+
+<form #updateForm="ngForm" (ngSubmit)="updateStudent(updateForm)">
+<input type="number" name="updateRegNo" [(ngModel)]="student.univRegNo" placeholder="Enter UnivRegNo"><br>
+<input type="number" name="updateRollNo" [(ngModel)]="student.rollNo" placeholder="Enter RollNo"><br>
+<input type="text" name="updateName" [(ngModel)]="student.name" placeholder="Enter Name"><br>
+<input type="number" name="updateStandard" [(ngModel)]="student.standard" placeholder="Enter Standard"><br>
+<input type="number" name="updatePercentage" [(ngModel)]="student.percentage" placeholder="Enter Percentage"><br>
+<input type="text" name="updateSchool" [(ngModel)]="student.school" placeholder="Enter School"><br>
+<input type="text" name="updateGender" [(ngModel)]="student.gender" placeholder="Enter Gender"><br>
+
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+</form>
+
+<hr>
+
+<h3>Partial Update Student</h3>
+
+<form #patchForm="ngForm" (ngSubmit)="patchStudent(patchForm)">
+
+<input type="number" name="patchRegNo" ngModel placeholder="Enter Registration No"><br>
+<input type="text" name="patchName" ngModel placeholder="Update Name"><br>
+<input type="number" name="patchRollNo" ngModel placeholder="Update Roll No"><br>
+<input type="number" name="patchStandard" ngModel placeholder="Update Standard"><br>
+<input type="number" name="patchPercentage" ngModel placeholder="Update Percentage"><br>
+<input type="text" name="patchSchool" ngModel placeholder="Update School"><br>
+<input type="text" name="patchGender" ngModel placeholder="Update Gender"><br>
+
+<input type="submit" value="Update Student">
+<input type="reset" value="Reset">
+
+</form>
+
+<hr>

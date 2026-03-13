@@ -1,0 +1,85 @@
+<h3>Students By School</h3>
+
+<form #schoolForm="ngForm" (ngSubmit)="getStudentsBySchool(schoolForm)">
+<input type="text" name="searchSchool" ngModel placeholder="Enter School Name">
+<input type="submit" value="Search">
+</form>
+
+<hr>
+<table border="1">
+<tr>
+<th>UnivRegNo</th>
+<th>RollNo</th>
+<th>Name</th>
+<th>Standard</th>
+<th>Percentage</th>
+<th>School</th>
+<th>Gender</th>
+</tr>
+
+<tr *ngFor="let stu of students">
+<td>{{stu.univRegNo}}</td>
+<td>{{stu.rollNo}}</td>
+<td>{{stu.name}}</td>
+<td>{{stu.standard}}</td>
+<td>{{stu.percentage}}</td>
+<td>{{stu.school}}</td>
+<td>{{stu.gender}}</td>
+</tr>
+</table>
+<hr>
+
+<h3>Count Students By School</h3>
+
+<form #schoolCountForm="ngForm" (ngSubmit)="countStudentsBySchool(schoolCountForm)">
+<input type="text" name="countSchool" ngModel placeholder="Enter School">
+<input type="submit" value="Count">
+</form>
+
+<p>Total Students: {{schoolCount}}</p>
+
+<hr>
+
+<h3>Count Students By Standard</h3>
+
+<form #stdForm="ngForm" (ngSubmit)="countStudentsByStandard(stdForm)">
+<input type="number" name="countStandard" ngModel placeholder="Enter Standard">
+<input type="submit" value="Count">
+</form>
+
+<p>Total Students: {{standardCount}}</p>
+
+<hr>
+
+<h3>Get Result Students</h3>
+
+<form #resultForm="ngForm" (ngSubmit)="getResultStudents(resultForm)">
+<select name="resultPass" ngModel>
+<option value="true">Passed Students</option>
+<option value="false">Failed Students</option>
+</select>
+
+<input type="submit" value="Get Students">
+</form>
+
+<table border="1">
+<tr>
+<th>UnivRegNo</th>
+<th>RollNo</th>
+<th>Name</th>
+<th>Standard</th>
+<th>Percentage</th>
+<th>School</th>
+<th>Gender</th>
+</tr>
+
+<tr *ngFor="let stu of students">
+<td>{{stu.univRegNo}}</td>
+<td>{{stu.rollNo}}</td>
+<td>{{stu.name}}</td>
+<td>{{stu.standard}}</td>
+<td>{{stu.percentage}}</td>
+<td>{{stu.school}}</td>
+<td>{{stu.gender}}</td>
+</tr>
+</table>
